@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hangman</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Classic word game</p>
+          <h1>Hangman</h1>
+          <p class="sub">Guess the word before the stick figure is complete.</p>
+        </div>
+        <button id="newGame" class="btn">New Game</button>
+      </header>
+
+      <section class="board">
+        <div class="figure" aria-hidden="true">
+          <svg viewBox="0 0 220 260" role="img">
+            <line class="gallow" x1="20" y1="240" x2="200" y2="240" />
+            <line class="gallow" x1="60" y1="240" x2="60" y2="30" />
+            <line class="gallow" x1="60" y1="30" x2="150" y2="30" />
+            <line class="gallow" x1="150" y1="30" x2="150" y2="60" />
+
+            <circle data-part="head" cx="150" cy="85" r="20" />
+            <line data-part="body" x1="150" y1="105" x2="150" y2="160" />
+            <line data-part="leftArm" x1="150" y1="120" x2="120" y2="140" />
+            <line data-part="rightArm" x1="150" y1="120" x2="180" y2="140" />
+            <line data-part="leftLeg" x1="150" y1="160" x2="125" y2="200" />
+            <line data-part="rightLeg" x1="150" y1="160" x2="175" y2="200" />
+          </svg>
+        </div>
+
+        <div class="status">
+          <div class="meta">
+            <span id="hint" class="hint"></span>
+            <span id="mistakes" class="mistakes">0 / 6</span>
+          </div>
+          <div id="word" class="word" aria-live="polite"></div>
+          <p id="message" class="message" role="status"></p>
+        </div>
+      </section>
+
+      <section class="keyboard" aria-label="Letter buttons">
+        <div id="keys" class="keys"></div>
+      </section>
+
+      <footer class="footer">
+        <p>Type letters on your keyboard or click the buttons.</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
